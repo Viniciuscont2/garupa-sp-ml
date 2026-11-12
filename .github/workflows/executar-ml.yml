@@ -7,7 +7,7 @@ on:
     branches:
       - main
     paths:
-      - 'GS_2_semestre_garupa.ipynb'
+      - 'ml/GS_2_semestre_garupa.ipynb'
       - 'dados/**'
       - 'requirements.txt'
       - '.github/workflows/executar-ml.yml'
