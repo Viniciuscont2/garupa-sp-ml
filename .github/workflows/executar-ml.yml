@@ -46,7 +46,7 @@ jobs:
         run: |
           jupyter nbconvert \
             --to notebook \
-            --execute GS_2_semestre_garupa.ipynb \
+            --execute ml/GS_2_semestre_garupa.ipynb \
             --output GS_2_semestre_garupa_executado.ipynb \
             --ExecutePreprocessor.timeout=3600
 
