@@ -1,4 +1,3 @@
-
 name: Executar Garupa SP - Machine Learning
 
 on:
@@ -6,10 +5,12 @@ on:
   push:
     branches:
       - main
+      - master
     paths:
-      - 'ml/GS_2_semestre_garupa.ipynb'
+      - 'ml/**'
       - 'dados/**'
-      - 'requirements.txt'
+      - '*GS_2_semestre_garupa*.ipynb'
+      - '*requirements.txt'
       - '.github/workflows/executar-ml.yml'
 
 permissions:
@@ -24,39 +25,87 @@ jobs:
       - name: Baixar repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Python
+      - name: Configurar Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: pip
-          cache-dependency-path: requirements.txt
+          cache: 'pip'
+          cache-dependency-path: '**/requirements.txt'
 
-      - name: Instalar dependencias
+      - name: Instalar dependencias e Kernel Jupyter
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install nbconvert ipykernel
+          if [ -f "ml/requirements.txt" ]; then
+            pip install -r ml/requirements.txt
+          elif [ -f "requirements.txt" ]; then
+            pip install -r requirements.txt
+          fi
+          pip install h3 geopandas xgboost scikit-learn pandas numpy matplotlib seaborn requests urllib3 jupyter nbconvert ipykernel
+          python -m ipykernel install --user --name python3 --display-name "Python 3"
 
-      - name: Verificar bases de dados
+      - name: Preparar estrutura de pastas e bases de dados
         run: |
-          test -f dados/infosiga_sp_2019_2025.csv
-          test -f dados/inmet_sp_2019_2025.csv
+          mkdir -p dados saida ml/dados ml/saida
+          # Garante que os CSVs estejam acessiveis tanto na raiz quanto em ml/dados/
+          if [ -f "dados/infosiga_sp_2019_2025.csv" ] && [ ! -f "ml/dados/infosiga_sp_2019_2025.csv" ]; then
+            cp -f dados/infosiga_sp_2019_2025.csv ml/dados/
+          elif [ -f "ml/dados/infosiga_sp_2019_2025.csv" ] && [ ! -f "dados/infosiga_sp_2019_2025.csv" ]; then
+            cp -f ml/dados/infosiga_sp_2019_2025.csv dados/
+          fi
+          if [ -f "dados/inmet_sp_2019_2025.csv" ] && [ ! -f "ml/dados/inmet_sp_2019_2025.csv" ]; then
+            cp -f dados/inmet_sp_2019_2025.csv ml/dados/
+          elif [ -f "ml/dados/inmet_sp_2019_2025.csv" ] && [ ! -f "dados/inmet_sp_2019_2025.csv" ]; then
+            cp -f ml/dados/inmet_sp_2019_2025.csv dados/
+          fi
 
       - name: Executar notebook Garupa SP
         run: |
+          if [ -f "ml/GS_2_semestre_garupa.ipynb" ]; then
+            NOTEBOOK_PATH="ml/GS_2_semestre_garupa.ipynb"
+          elif [ -f "GS_2_semestre_garupa.ipynb" ]; then
+            NOTEBOOK_PATH="GS_2_semestre_garupa.ipynb"
+          else
+            NOTEBOOK_PATH=$(find . -maxdepth 2 -name "*garupa*.ipynb" | head -n 1)
+          fi
+          echo "Executando notebook: $NOTEBOOK_PATH"
           jupyter nbconvert \
             --to notebook \
-            --execute ml/GS_2_semestre_garupa.ipynb \
+            --execute "$NOTEBOOK_PATH" \
+            --output-dir=. \
             --output GS_2_semestre_garupa_executado.ipynb \
+            --ExecutePreprocessor.kernel_name=python3 \
             --ExecutePreprocessor.timeout=3600
 
-      - name: Salvar resultados
+          # Sincroniza arquivos gerados caso o kernel tenha rodado dentro de ml/
+          if [ -d "ml/saida" ] && [ "$(ls -A ml/saida 2>/dev/null)" ]; then
+            cp -rf ml/saida/* saida/ 2>/dev/null || true
+          fi
+          if [ -f "ml/RELATORIO_ML.md" ] && [ ! -f "RELATORIO_ML.md" ]; then
+            cp -f ml/RELATORIO_ML.md RELATORIO_ML.md
+          fi
+          if [ -f "ml/dados/README.md" ] && [ ! -f "dados/README.md" ]; then
+            cp -f ml/dados/README.md dados/README.md
+          fi
+          if [ -f "ml/requirements.txt" ] && [ ! -f "requirements.txt" ]; then
+            cp -f ml/requirements.txt requirements.txt
+          fi
+
+      - name: Verificar arquivos gerados
+        run: |
+          test -f saida/risco_celula.csv
+          test -f RELATORIO_ML.md
+          test -f GS_2_semestre_garupa_executado.ipynb
+          ls -lh saida/ RELATORIO_ML.md GS_2_semestre_garupa_executado.ipynb
+
+      - name: Salvar resultados (Artifact)
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: resultados-garupa-sp-ml
           path: |
             saida/
+            dados/README.md
+            requirements.txt
             RELATORIO_ML.md
             GS_2_semestre_garupa_executado.ipynb
           if-no-files-found: warn
