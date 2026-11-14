@@ -1,0 +1,39 @@
+{
+  "arquivos_sinistros": {
+    "sinistros_2015-2021.csv": "8ae15faacb0d5f679d1806f7e20f9d5af4e7a9719f87b804aa2f148664801895",
+    "sinistros_2022-2024.csv": "570667d0919fd4734d5900bbfb79e89ee905181bbb51c4fe30f4c93a57819874",
+    "sinistros_2025-2026.csv": "4a72c683b86876cbc40453137132ac188bf7d4cbdf8a3754a02249e5b33a94b1"
+  },
+  "arquivos_pessoas": {
+    "pessoas_2015-2021.csv": "b60c00649cb86efd1101306126c67b47758af874e990a5756457c296001aa5b2",
+    "pessoas_2022-2024.csv": "127421c97d2754c0d0265407149d30bee781fa6b64a8e2d576170596730b63fe",
+    "pessoas_2025-2026.csv": "b7b883283af6f3c7d524fea9c0059db9ce37e2f15e060513933c54ab58636b5b"
+  },
+  "sinistros_linhas_brutas": 1450961,
+  "pessoas_linhas_brutas": 1956089,
+  "sinistros_capital_2019_2025": 306392,
+  "valores_tipo_registro": {
+    "SINISTRO NAO FATAL": 191641,
+    "NOTIFICACAO": 108821,
+    "SINISTRO FATAL": 5930
+  },
+  "valores_tipo_veiculo_vitima_brutos": {
+    "AUTOMOVEL": 767721,
+    "MOTOCICLETA": 684221,
+    "": 381913,
+    "CAMINHAO": 54620,
+    "ONIBUS": 41298,
+    "OUTROS": 19550,
+    "BICICLETA": 4399,
+    "NAO DISPONIVEL": 2367
+  },
+  "valores_gravidade_brutos": {
+    "LEVE": 871721,
+    "ILESO": 771006,
+    "NAO DISPONIVEL": 146808,
+    "GRAVE": 101325,
+    "FATAL": 65229
+  },
+  "vitimas_moto_grave_fatal_estado": 88507,
+  "sinistros_no_extrato": 11653
+}

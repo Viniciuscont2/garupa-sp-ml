@@ -1,0 +1,14 @@
+# Arquivos brutos e grandes do Infosiga (o extrato pequeno em dados/ é versionado)
+dados/sinistros*.csv
+dados/pessoas*.csv
+dados/veiculos*.csv
+dados/**/sinistros*.csv
+dados/**/pessoas*.csv
+dados/**/veiculos*.csv
+dados/*.zip
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/

@@ -1,0 +1,38 @@
+{
+  "versao_modelo": "v2-xgb-poisson-2024",
+  "hiperparametros": {
+    "n_estimators": 300,
+    "max_depth": 3,
+    "learning_rate": 0.1
+  },
+  "fonte_clima": "INMET (estação A701, 7 arquivos)",
+  "periodo_treino": "2020-2024 (2019 só como histórico)",
+  "periodo_teste": 2025,
+  "metricas_teste": {
+    "PR-AUC": 0.05507848941320333,
+    "Recall (linhas) no top 10%": 0.3074792243767313,
+    "Parcela dos sinistros no top 10%": 0.3197452229299363,
+    "Lift no top 10%": 3.197452229299363
+  },
+  "lift_contexto_teste": 3.1401273885350314,
+  "prob_4h_maxima": 0.0049479007720947266,
+  "prob_4h_mediana": 0.0003032684326171875,
+  "celulas": 2044,
+  "linhas": 73584,
+  "sinistros_usados": 10970,
+  "dados_infosiga": {
+    "arquivos_sinistros": {
+      "sinistros_2015-2021.csv": "8ae15faacb0d5f679d1806f7e20f9d5af4e7a9719f87b804aa2f148664801895",
+      "sinistros_2022-2024.csv": "570667d0919fd4734d5900bbfb79e89ee905181bbb51c4fe30f4c93a57819874",
+      "sinistros_2025-2026.csv": "4a72c683b86876cbc40453137132ac188bf7d4cbdf8a3754a02249e5b33a94b1"
+    },
+    "arquivos_pessoas": {
+      "pessoas_2015-2021.csv": "b60c00649cb86efd1101306126c67b47758af874e990a5756457c296001aa5b2",
+      "pessoas_2022-2024.csv": "127421c97d2754c0d0265407149d30bee781fa6b64a8e2d576170596730b63fe",
+      "pessoas_2025-2026.csv": "b7b883283af6f3c7d524fea9c0059db9ce37e2f15e060513933c54ab58636b5b"
+    },
+    "sinistros_linhas_brutas": 1450961,
+    "pessoas_linhas_brutas": 1956089,
+    "vitimas_moto_grave_fatal_estado": 88507
+  }
+}
