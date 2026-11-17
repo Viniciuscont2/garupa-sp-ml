@@ -2,6 +2,8 @@
 
 Global Solution 2026.2 · CitizenTech · **Inteligência Artificial e Machine Learning** · FIAP, Engenharia de Software.
 
+Link do video: https://youtu.be/tXNhj3zApgE
+
 **Integrantes:**
 - Caio Alexandre dos Santos - RM: 558460
  
